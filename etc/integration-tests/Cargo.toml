@@ -4,7 +4,6 @@ version.workspace = true
 authors.workspace = true
 edition.workspace = true
 description = "Integration tests for the Aurora Refiner application."
-homepage.workspace = true
 repository.workspace = true
 license.workspace = true
 publish = false
@@ -13,7 +12,7 @@ publish = false
 anyhow.workspace = true
 tokio = { workspace = true, features = ["full"] }
 toml.workspace = true
-vte = "0.13"
+vte = "0.15"
 
 [dev-dependencies]
 tempfile.workspace = true

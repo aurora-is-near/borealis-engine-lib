@@ -4,7 +4,6 @@ version.workspace = true
 authors.workspace = true
 edition.workspace = true
 description = "A library containing definitions of data structures relating to NEAR and Aurora blocks."
-homepage.workspace = true
 repository.workspace = true
 license.workspace = true
 publish = false
@@ -33,7 +32,7 @@ serde_with.workspace = true
 sha3.workspace = true
 
 [dev-dependencies]
-block-client-rs = { git = "https://github.com/aurora-is-near/block-client-rs.git", tag = "0.1.5" }
+block-client-rs = { git = "https://github.com/aurora-is-near/block-client-rs.git", tag = "0.2.0" }
 criterion = "0.8"
 hex.workspace = true
 tokio = { workspace = true, features = ["macros", "rt", "time"] }

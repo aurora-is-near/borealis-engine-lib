@@ -672,6 +672,62 @@ pub mod tests {
         assert_eq!(aurora_block.transactions[0].authorization_list.len(), 1);
     }
 
+    #[tokio::test]
+    async fn admin_call_is_refined_without_affecting_the_hashchain() {
+        use crate::hashchain::compute_hashchain;
+        use aurora_refiner_types::inner_block::{Action, ExecutionStatus, ReceiptKind};
+        use near_primitives::hash::CryptoHash;
+
+        let mut block = read_inner_block("tests/res/block-70834059.json");
+        let mut receipt = block
+            .shards
+            .iter()
+            .flat_map(|shard| &shard.receipt_execution_outcomes)
+            .find(|outcome| {
+                outcome.receipt.receiver_id.as_str() == "aurora"
+                    && matches!(outcome.receipt.receipt, ReceiptKind::Action { .. })
+            })
+            .unwrap()
+            .clone();
+        let ReceiptKind::Action { actions, .. } = &mut receipt.receipt.receipt else {
+            panic!("expected an action receipt");
+        };
+        let arguments =
+            br#"{"receiver_id":"receiver.near","actions":[{"Transfer":{"amount":"1"}}]}"#;
+        *actions = vec![Action::FunctionCall {
+            method_name: "admin_call".into(),
+            args: arguments.to_vec(),
+            deposit: 1,
+        }];
+        let promise_receipt = CryptoHash([42; 32]);
+        receipt.execution_outcome.status = ExecutionStatus::SuccessReceiptId(promise_receipt);
+        let receipt_hash = receipt.receipt.receipt_id;
+        for shard in &mut block.shards {
+            shard.receipt_execution_outcomes.clear();
+            shard.state_changes.clear();
+        }
+        block.shards[0].receipt_execution_outcomes.push(receipt);
+
+        let db_dir = tempfile::tempdir().unwrap();
+        let mut stream = TestContext::new(&db_dir).create_stream();
+        let refined = stream.next_block(&block).await.pop().unwrap();
+        assert_eq!(refined.transactions.len(), 1);
+        let transaction = &refined.transactions[0];
+        assert!(transaction.status);
+        assert_eq!(transaction.input, arguments);
+        assert_eq!(transaction.output, promise_receipt.0);
+        assert_eq!(transaction.near_metadata.receipt_hash, receipt_hash);
+        assert!(transaction.near_metadata.hashchain_metadata.is_none());
+
+        let hash_with_admin = compute_hashchain(Default::default(), &refined).unwrap();
+        let mut empty = refined;
+        empty.transactions.clear();
+        assert_eq!(
+            hash_with_admin,
+            compute_hashchain(Default::default(), &empty).unwrap()
+        );
+    }
+
     pub struct TestContext {
         chain_id: u64,
         engine_context: EngineContext,

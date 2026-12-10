@@ -4,10 +4,10 @@ use crate::bus_message::{
     bus_serde::{CborType, DecodeError, FromCbor},
     compression,
 };
-use block_client_rs::stream::read::ReadStream;
-use block_client_rs::types::request::{BlocksRequestBuilder, DeliverySettings, StartPolicy};
-use block_client_rs::types::{BlockMessage, BlockPayloadFormat};
-use block_client_rs::{BlockClient, Config};
+use block_client_rs::proto::block_message::{Compression, Format};
+use block_client_rs::{
+    BlockMessage, BlockMessageId, BlockPayloadFormat, BlockReader, BlocksRequest, StartPolicy,
+};
 use near_primitives::{
     receipt::AuthorizationContext, types::Balance, version::PROTOCOL_VERSION, views,
 };
@@ -806,8 +806,8 @@ async fn test_de_nearblock_testnet_latest_block_client_fetch() {
 }
 
 async fn check_latest_block(network: &str) {
-    let mut client = block_client(network);
-    let block = fetch_block(&mut client, network, StartPolicy::StartOnLatestAvailable).await;
+    let reader = block_reader(network);
+    let block = fetch_block(&reader, network, StartPolicy::StartOnLatestAvailable).await;
     println!(
         "Latest available block height on {network}: {}",
         block.block.header.height
@@ -819,18 +819,17 @@ async fn check_latest_block(network: &str) {
 #[ignore = "requires BLOCK_CLIENT_{MAINNET,TESTNET}_{URL,TOKEN}"]
 async fn test_de_nearblock_both_networks_available_range_15_intervals_block_client_fetch() {
     for network in ["mainnet", "testnet"] {
-        let mut client = block_client(network);
-
         let start_policy = match network {
             "mainnet" => StartPolicy::StartOnEarliestAvailable,
-            "testnet" => StartPolicy::StartExactlyOnTarget(150_000_000),
+            "testnet" => StartPolicy::StartExactlyOnTarget(BlockMessageId::whole(150_000_000)),
             _ => panic!("Unsupported network: {network}"),
         };
 
+        let reader = block_reader(network);
         println!("Testing {network} network...");
-        let first_block = fetch_block(&mut client, network, start_policy).await;
-        let latest_block =
-            fetch_block(&mut client, network, StartPolicy::StartOnLatestAvailable).await;
+        let first_block = fetch_block(&reader, network, start_policy).await;
+        let latest_block = fetch_block(&reader, network, StartPolicy::StartOnLatestAvailable).await;
+
         let first_height = first_block.block.header.height;
         let latest_height = latest_block.block.header.height;
         println!("Available block range on {network}: {first_height}..={latest_height}");
@@ -840,12 +839,8 @@ async fn test_de_nearblock_both_networks_available_range_15_intervals_block_clie
                 continue;
             }
 
-            let block = fetch_block(
-                &mut client,
-                network,
-                StartPolicy::StartOnClosestToTarget(height),
-            )
-            .await;
+            let policy = StartPolicy::StartOnClosestToTarget(BlockMessageId::whole(height));
+            let block = fetch_block(&reader, network, policy).await;
             let actual_height = block.block.header.height;
             assert!(
                 (height..=latest_height).contains(&actual_height),
@@ -856,57 +851,48 @@ async fn test_de_nearblock_both_networks_available_range_15_intervals_block_clie
     }
 }
 
-fn block_client(network: &str) -> BlockClient {
+const BLOCK_FETCH_TIMEOUT: Duration = Duration::from_secs(30);
+
+fn block_reader(network: &str) -> BlockReader {
     let prefix = format!("BLOCK_CLIENT_{}", network.to_ascii_uppercase());
-    let config = Config {
-        url: std::env::var(format!("{prefix}_URL"))
-            .unwrap_or_else(|_| panic!("Set {prefix}_URL to the block service URL")),
-        token: std::env::var(format!("{prefix}_TOKEN"))
-            .unwrap_or_else(|_| panic!("Set {prefix}_TOKEN to the block service token")),
-        stream_name: format!("v2_{network}_near_blocks"),
-        connection_window_size: 64 * 1024 * 1024,
-        stream_window_size: 64 * 1024 * 1024,
-        request_timeout: 30,
-        connect_timeout: 10,
-        buffer_size: 256,
-        max_message_size: 1024 * 1024 * 1024,
-    };
-    BlockClient::new(config)
-        .unwrap_or_else(|e| panic!("Failed to create block client for {network}: {e}"))
+    let url = std::env::var(format!("{prefix}_URL"))
+        .unwrap_or_else(|_| panic!("Set {prefix}_URL to the block service URL"));
+    let token = std::env::var(format!("{prefix}_TOKEN"))
+        .unwrap_or_else(|_| panic!("Set {prefix}_TOKEN to the block service token"));
+    let mut config = block_client_rs::Config::new(url, token);
+    config.request_timeout = BLOCK_FETCH_TIMEOUT;
+    BlockReader::new(&config)
+        .unwrap_or_else(|e| panic!("Failed to create block reader for {network}: {e}"))
 }
 
 async fn fetch_block(
-    client: &mut BlockClient,
+    reader: &BlockReader,
     network: &str,
     start_policy: StartPolicy,
 ) -> InnerNearBlock {
-    let target = format!("{start_policy:?}");
-    let request = BlocksRequestBuilder::new()
-        .with_stream_name(format!("v2_{network}_near_blocks"))
-        .with_start_policy(start_policy)
-        .with_delivery_settings(DeliverySettings {
-            exclude_payload: false,
-            // The client does not decode transport compression. V2 payloads already use LZ4.
-            allow_compression: 0,
-        })
-        .build();
-    let message = tokio::time::timeout(Duration::from_secs(30), async {
-        let mut blocks = client
-            .get_block_stream(request)
-            .await
-            .unwrap_or_else(|e| panic!("Failed to open {network} block stream ({target}): {e}"));
+    let request =
+        BlocksRequest::new(format!("v2_{network}_near_blocks")).with_start_policy(start_policy);
+    let message = tokio::time::timeout(BLOCK_FETCH_TIMEOUT, async {
+        let mut blocks = reader.get_block_stream(request).await.unwrap_or_else(|e| {
+            panic!("Failed to open {network} block stream ({start_policy:?}): {e}")
+        });
         blocks
             .next()
             .await
-            .unwrap_or_else(|e| panic!("Failed to fetch {network} block ({target}): {e}"))
+            .unwrap_or_else(|| panic!("{network} block stream ended ({start_policy:?})"))
+            .unwrap_or_else(|e| panic!("Failed to fetch {network} block ({start_policy:?}): {e}"))
     })
     .await
-    .unwrap_or_else(|e| panic!("Timed out fetching {network} block ({target}): {e}"));
-    let block = decode_block_payload(&message)
-        .unwrap_or_else(|e| panic!("Failed to decode {network} block {}: {e}", message.height));
+    .unwrap_or_else(|e| panic!("Timed out fetching {network} block ({start_policy:?}): {e}"));
+    let block = decode_block_payload(&message).unwrap_or_else(|e| {
+        panic!(
+            "Failed to decode {network} block {}: {e}",
+            message.id.height
+        )
+    });
     assert_eq!(
-        block.block.header.height, message.height,
-        "Decoded block height differs from the transport height on {network} ({target})"
+        block.block.header.height, message.id.height,
+        "Decoded block height differs from the transport height on {network}"
     );
 
     block
@@ -915,11 +901,14 @@ async fn fetch_block(
 fn decode_block_payload(
     message: &BlockMessage,
 ) -> Result<InnerNearBlock, Box<dyn std::error::Error>> {
-    if !matches!(message.format, BlockPayloadFormat::NearBlockV2) {
+    let expected_format = BlockPayloadFormat::from(Format::PayloadNearBlockV2);
+
+    if message.format.value() != expected_format.value() {
         return Err(format!("Unsupported block payload format: {:?}", message.format).into());
     }
 
     let version = *message.payload.first().ok_or("Missing bus message")?;
+
     if version != VERSION {
         return Err(format!("Unsupported bus message version: {version}").into());
     }
@@ -954,9 +943,11 @@ fn block_client_message(height: u64, json: &[u8]) -> BlockMessage {
     payload.extend(serde_cbor::to_vec(&envelope).unwrap());
     payload.extend(serde_cbor::to_vec(&serde_cbor::Value::Bytes(compressed)).unwrap());
     BlockMessage {
-        height,
+        id: BlockMessageId::whole(height),
         payload,
-        format: BlockPayloadFormat::NearBlockV2,
+        format: Format::PayloadNearBlockV2.into(),
+        compression: Compression::None.into(),
+        zstd_dict_sha3_hash: None,
     }
 }
 
@@ -972,7 +963,7 @@ fn block_client_payload_decodes_supported_json_formats() {
         let message = block_client_message(expected.block.header.height, json.as_bytes());
         let actual = decode_block_payload(&message).unwrap();
 
-        assert_eq!(actual.block.header.height, message.height);
+        assert_eq!(actual.block.header.height, message.id.height);
         assert_eq!(actual, expected);
     }
 }
@@ -984,9 +975,11 @@ fn block_client_payload_rejects_trailing_data() {
         let mut payload = message.payload.clone();
         payload.extend_from_slice(trailing);
         let malformed = BlockMessage {
-            height: message.height,
+            id: message.id,
             payload,
-            format: BlockPayloadFormat::NearBlockV2,
+            format: Format::PayloadNearBlockV2.into(),
+            compression: Default::default(),
+            zstd_dict_sha3_hash: None,
         };
         assert!(decode_block_payload(&malformed).is_err());
     }
@@ -995,15 +988,17 @@ fn block_client_payload_rejects_trailing_data() {
 #[test]
 fn block_client_payload_rejects_unsupported_formats() {
     for format in [
-        BlockPayloadFormat::AuroraBlockV2,
-        BlockPayloadFormat::NearBlockV3,
-        BlockPayloadFormat::Unknown,
+        Format::PayloadAuroraBlockV2,
+        Format::PayloadNearBlockV3,
+        Format::PayloadNearBlockV4,
     ] {
         let expected_error = format!("Unsupported block payload format: {format:?}");
         let message = BlockMessage {
-            height: 0,
+            id: Default::default(),
             payload: vec![],
-            format,
+            format: format.into(),
+            compression: Default::default(),
+            zstd_dict_sha3_hash: None,
         };
         assert_eq!(
             decode_block_payload(&message).unwrap_err().to_string(),
@@ -1016,9 +1011,11 @@ fn block_client_payload_rejects_unsupported_formats() {
 fn block_client_payload_rejects_missing_data_and_unsupported_versions() {
     for payload in [vec![], vec![VERSION], vec![VERSION, 0x85]] {
         let message = BlockMessage {
-            height: 0,
+            id: Default::default(),
             payload,
-            format: BlockPayloadFormat::NearBlockV2,
+            format: Format::PayloadNearBlockV2.into(),
+            compression: Default::default(),
+            zstd_dict_sha3_hash: None,
         };
         assert!(decode_block_payload(&message).is_err());
     }
