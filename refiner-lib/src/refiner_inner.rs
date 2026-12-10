@@ -357,7 +357,7 @@ impl Refiner {
             gas_used: self.partial_state.total_gas,
             transactions_root,
             receipts_root,
-            transactions: self.partial_state.transactions.drain(..).collect(),
+            transactions: std::mem::take(&mut self.partial_state.transactions),
             near_metadata: NearBlock::ExistingBlock(near_header),
             logs_bloom: self.partial_state.bloom_filter,
         };
@@ -632,10 +632,11 @@ fn build_transaction(
             let raw_tx_kind: TransactionKindTag =
                 TransactionKindTag::from_str(method_name.as_str())
                     .unwrap_or(TransactionKindTag::Unknown);
+            let is_admin_call = method_name == "admin_call";
 
             record_metric(&raw_tx_kind);
 
-            if TransactionKindTag::Unknown == raw_tx_kind {
+            if TransactionKindTag::Unknown == raw_tx_kind && !is_admin_call {
                 tracing::warn!("Unknown method: {}", method_name);
             }
 
@@ -1103,15 +1104,20 @@ fn build_transaction(
                         execution_status,
                         txs.get(&hash),
                     )?;
-                    tx = fill_hashchain_metadata(
-                        tx,
-                        near_metadata,
-                        method_name.clone(),
-                        &raw_input,
-                        &raw_output,
-                        HashchainInputKind::Explicit,
-                        output_kind,
-                    );
+                    tx = if is_admin_call {
+                        // The on-chain method schedules NEAR promises outside the hashchain.
+                        tx.near_metadata(near_metadata)
+                    } else {
+                        fill_hashchain_metadata(
+                            tx,
+                            near_metadata,
+                            method_name.clone(),
+                            &raw_input,
+                            &raw_output,
+                            HashchainInputKind::Explicit,
+                            output_kind,
+                        )
+                    };
                     tx = fill_with_submit_result(tx, result, &mut bloom);
                     fill_tx(tx, raw_input)
                 }

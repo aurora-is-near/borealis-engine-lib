@@ -4,7 +4,6 @@ version.workspace = true
 authors.workspace = true
 edition.workspace = true
 description = "An application for creating data about Aurora transactions by consuming data from a NEAR RPC endpoint."
-homepage.workspace = true
 repository.workspace = true
 license.workspace = true
 publish = false

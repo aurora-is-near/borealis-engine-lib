@@ -4,7 +4,6 @@ version.workspace = true
 authors.workspace = true
 edition.workspace = true
 description = "A library containing logic for parsing information about Aurora transactions from full NEAR blocks."
-homepage.workspace = true
 repository.workspace = true
 license.workspace = true
 publish = false

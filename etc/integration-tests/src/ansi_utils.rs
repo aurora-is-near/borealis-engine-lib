@@ -4,7 +4,7 @@ pub fn strip_ansi(input: String) -> String {
     let mut performer = AnsiStripper::default();
 
     for b in input.bytes() {
-        parser.advance(&mut performer, b);
+        parser.advance(&mut performer, &[b]);
     }
 
     performer.buf
