@@ -519,7 +519,7 @@ dependencies = [
 
 [[package]]
 name = "aurora-refiner"
-version = "0.32.2-2.15.2"
+version = "0.32.2-2.15.3"
 dependencies = [
  "actix",
  "anyhow",
@@ -543,7 +543,7 @@ dependencies = [
 
 [[package]]
 name = "aurora-refiner-app-integration-tests"
-version = "0.32.2-2.15.2"
+version = "0.32.2-2.15.3"
 dependencies = [
  "anyhow",
  "tempfile",
@@ -554,7 +554,7 @@ dependencies = [
 
 [[package]]
 name = "aurora-refiner-lib"
-version = "0.32.2-2.15.2"
+version = "0.32.2-2.15.3"
 dependencies = [
  "actix",
  "anyhow",
@@ -573,7 +573,7 @@ dependencies = [
  "keccak-hasher",
  "lazy_static",
  "lru 0.18.5",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "prometheus",
  "rlp 0.6.1",
  "rocksdb",
@@ -588,7 +588,7 @@ dependencies = [
 
 [[package]]
 name = "aurora-refiner-types"
-version = "0.32.2-2.15.2"
+version = "0.32.2-2.15.3"
 dependencies = [
  "anyhow",
  "aurora-engine",
@@ -602,9 +602,9 @@ dependencies = [
  "hex",
  "impl-serde",
  "lz4",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-indexer",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "rand 0.10.5",
  "serde",
  "serde_cbor",
@@ -616,7 +616,7 @@ dependencies = [
 
 [[package]]
 name = "aurora-standalone-engine"
-version = "0.32.2-2.15.2"
+version = "0.32.2-2.15.3"
 dependencies = [
  "anyhow",
  "aurora-engine",
@@ -631,7 +631,7 @@ dependencies = [
  "engine-standalone-tracing",
  "hex",
  "lru 0.18.5",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "serde",
  "serde_json",
  "tempfile",
@@ -4290,14 +4290,14 @@ dependencies = [
 
 [[package]]
 name = "near-async"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "crossbeam-channel",
  "futures",
  "near-async-derive",
  "near-o11y",
- "near-time 2.15.2",
+ "near-time 2.15.3",
  "parking_lot 0.12.5",
  "rayon",
  "serde",
@@ -4311,8 +4311,8 @@ dependencies = [
 
 [[package]]
 name = "near-async-derive"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4321,8 +4321,8 @@ dependencies = [
 
 [[package]]
 name = "near-cache"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "lru 0.18.5",
  "parking_lot 0.12.5",
@@ -4330,8 +4330,8 @@ dependencies = [
 
 [[package]]
 name = "near-chain"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "borsh",
@@ -4347,15 +4347,15 @@ dependencies = [
  "near-chain-configs",
  "near-chain-primitives",
  "near-client-primitives",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-epoch-manager",
  "near-network",
  "near-o11y",
- "near-parameters 2.15.2",
+ "near-parameters 2.15.3",
  "near-pool",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "near-runtime",
- "near-schema-checker-lib 2.15.2",
+ "near-schema-checker-lib 2.15.3",
  "near-store",
  "near-vm-runner",
  "num-rational 0.3.2",
@@ -4375,19 +4375,19 @@ dependencies = [
 
 [[package]]
 name = "near-chain-configs"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "bytesize",
  "chrono",
  "derive_more 2.1.1",
- "near-config-utils 2.15.2",
- "near-crypto 2.15.2",
+ "near-config-utils 2.15.3",
+ "near-crypto 2.15.3",
  "near-o11y",
- "near-parameters 2.15.2",
- "near-primitives 2.15.2",
- "near-time 2.15.2",
+ "near-parameters 2.15.3",
+ "near-primitives 2.15.3",
+ "near-time 2.15.3",
  "num-rational 0.3.2",
  "parking_lot 0.12.5",
  "serde",
@@ -4400,20 +4400,20 @@ dependencies = [
 
 [[package]]
 name = "near-chain-primitives"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
- "near-crypto 2.15.2",
- "near-primitives 2.15.2",
- "near-time 2.15.2",
+ "near-crypto 2.15.3",
+ "near-primitives 2.15.3",
+ "near-time 2.15.3",
  "thiserror 2.0.21",
  "tracing",
 ]
 
 [[package]]
 name = "near-chunks"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "itertools 0.14.0",
  "lru 0.18.5",
@@ -4421,12 +4421,12 @@ dependencies = [
  "near-chain",
  "near-chain-configs",
  "near-chunks-primitives",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-epoch-manager",
  "near-network",
  "near-o11y",
  "near-pool",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "near-store",
  "parking_lot 0.12.5",
  "rand 0.8.8",
@@ -4438,17 +4438,17 @@ dependencies = [
 
 [[package]]
 name = "near-chunks-primitives"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "near-chain-primitives",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
 ]
 
 [[package]]
 name = "near-client"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "borsh",
@@ -4463,16 +4463,16 @@ dependencies = [
  "near-chain-primitives",
  "near-chunks",
  "near-client-primitives",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-dyn-configs",
  "near-epoch-manager",
  "near-external-storage",
- "near-indexer-primitives 2.15.2",
+ "near-indexer-primitives 2.15.3",
  "near-network",
  "near-o11y",
- "near-parameters 2.15.2",
+ "near-parameters 2.15.3",
  "near-pool",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "near-runtime",
  "near-store",
  "near-telemetry",
@@ -4499,14 +4499,14 @@ dependencies = [
 
 [[package]]
 name = "near-client-primitives"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "near-chain-primitives",
  "near-chunks-primitives",
- "near-crypto 2.15.2",
- "near-primitives 2.15.2",
- "near-time 2.15.2",
+ "near-crypto 2.15.3",
+ "near-primitives 2.15.3",
+ "near-time 2.15.3",
  "serde",
  "strum 0.24.1",
  "thiserror 2.0.21",
@@ -4527,8 +4527,8 @@ dependencies = [
 
 [[package]]
 name = "near-config-utils"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "json_comments",
@@ -4566,8 +4566,8 @@ dependencies = [
 
 [[package]]
 name = "near-crypto"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "aws-lc-rs",
  "blake2",
@@ -4578,9 +4578,9 @@ dependencies = [
  "ed25519-dalek",
  "hex",
  "near-account-id",
- "near-config-utils 2.15.2",
- "near-schema-checker-lib 2.15.2",
- "near-stdx 2.15.2",
+ "near-config-utils 2.15.3",
+ "near-schema-checker-lib 2.15.3",
+ "near-stdx 2.15.3",
  "primitive-types 0.10.1",
  "rand 0.8.8",
  "secp256k1",
@@ -4593,14 +4593,14 @@ dependencies = [
 
 [[package]]
 name = "near-dyn-configs"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "near-chain-configs",
  "near-o11y",
- "near-primitives 2.15.2",
- "near-time 2.15.2",
+ "near-primitives 2.15.3",
+ "near-time 2.15.3",
  "serde_json",
  "thiserror 2.0.21",
  "tokio",
@@ -4608,18 +4608,18 @@ dependencies = [
 
 [[package]]
 name = "near-epoch-manager"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "borsh",
  "itertools 0.14.0",
  "near-cache",
  "near-chain-configs",
  "near-chain-primitives",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-o11y",
- "near-primitives 2.15.2",
- "near-schema-checker-lib 2.15.2",
+ "near-primitives 2.15.3",
+ "near-schema-checker-lib 2.15.3",
  "near-store",
  "num-bigint 0.3.3",
  "num-rational 0.3.2",
@@ -4633,8 +4633,8 @@ dependencies = [
 
 [[package]]
 name = "near-external-storage"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "futures",
@@ -4659,10 +4659,10 @@ dependencies = [
 
 [[package]]
 name = "near-fmt"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
- "near-primitives-core 2.15.2",
+ "near-primitives-core 2.15.3",
 ]
 
 [[package]]
@@ -4677,20 +4677,20 @@ dependencies = [
 
 [[package]]
 name = "near-indexer"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "near-async",
  "near-chain-configs",
  "near-client",
  "near-client-primitives",
- "near-config-utils 2.15.2",
+ "near-config-utils 2.15.3",
  "near-dyn-configs",
  "near-epoch-manager",
- "near-indexer-primitives 2.15.2",
+ "near-indexer-primitives 2.15.3",
  "near-o11y",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "near-store",
  "nearcore",
  "rocksdb",
@@ -4710,17 +4710,17 @@ dependencies = [
 
 [[package]]
 name = "near-indexer-primitives"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "serde",
 ]
 
 [[package]]
 name = "near-jsonrpc"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "axum",
  "bs58 0.4.0",
@@ -4732,12 +4732,12 @@ dependencies = [
  "near-client",
  "near-client-primitives",
  "near-epoch-manager",
- "near-indexer-primitives 2.15.2",
+ "near-indexer-primitives 2.15.3",
  "near-jsonrpc-client-internal",
  "near-jsonrpc-primitives",
  "near-network",
  "near-o11y",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "near-store",
  "parking_lot 0.12.5",
  "serde",
@@ -4750,12 +4750,12 @@ dependencies = [
 
 [[package]]
 name = "near-jsonrpc-client-internal"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "futures",
  "near-jsonrpc-primitives",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "reqwest 0.13.5",
  "serde",
  "serde_json",
@@ -4764,17 +4764,17 @@ dependencies = [
 
 [[package]]
 name = "near-jsonrpc-primitives"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "arbitrary",
  "near-chain-configs",
  "near-client-primitives",
- "near-crypto 2.15.2",
- "near-indexer-primitives 2.15.2",
- "near-primitives 2.15.2",
- "near-schema-checker-lib 2.15.2",
- "near-time 2.15.2",
+ "near-crypto 2.15.3",
+ "near-indexer-primitives 2.15.3",
+ "near-primitives 2.15.3",
+ "near-schema-checker-lib 2.15.3",
+ "near-time 2.15.3",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -4830,8 +4830,8 @@ dependencies = [
 
 [[package]]
 name = "near-mainnet-res"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "near-chain-configs",
  "serde_json",
@@ -4839,8 +4839,8 @@ dependencies = [
 
 [[package]]
 name = "near-network"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -4857,11 +4857,11 @@ dependencies = [
  "named-lock",
  "near-async",
  "near-chain-configs",
- "near-crypto 2.15.2",
- "near-fmt 2.15.2",
+ "near-crypto 2.15.3",
+ "near-fmt 2.15.3",
  "near-o11y",
- "near-primitives 2.15.2",
- "near-schema-checker-lib 2.15.2",
+ "near-primitives 2.15.3",
+ "near-schema-checker-lib 2.15.3",
  "near-store",
  "opentelemetry",
  "parking_lot 0.12.5",
@@ -4882,13 +4882,13 @@ dependencies = [
 
 [[package]]
 name = "near-o11y"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "base64 0.21.7",
  "clap",
- "near-crypto 2.15.2",
- "near-primitives-core 2.15.2",
+ "near-crypto 2.15.3",
+ "near-primitives-core 2.15.3",
  "opentelemetry",
  "opentelemetry-otlp",
  "opentelemetry-semantic-conventions",
@@ -4924,14 +4924,14 @@ dependencies = [
 
 [[package]]
 name = "near-parameters"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "borsh",
  "enum-map",
  "near-account-id",
- "near-primitives-core 2.15.2",
- "near-schema-checker-lib 2.15.2",
+ "near-primitives-core 2.15.3",
+ "near-schema-checker-lib 2.15.3",
  "num-rational 0.3.2",
  "serde",
  "serde_repr",
@@ -4942,13 +4942,13 @@ dependencies = [
 
 [[package]]
 name = "near-pool"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "borsh",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-o11y",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "rand 0.8.8",
 ]
 
@@ -4995,8 +4995,8 @@ dependencies = [
 
 [[package]]
 name = "near-primitives"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "arbitrary",
  "base64 0.21.7",
@@ -5010,13 +5010,13 @@ dependencies = [
  "enum-map",
  "hex",
  "itertools 0.14.0",
- "near-crypto 2.15.2",
- "near-fmt 2.15.2",
- "near-parameters 2.15.2",
- "near-primitives-core 2.15.2",
- "near-schema-checker-lib 2.15.2",
- "near-stdx 2.15.2",
- "near-time 2.15.2",
+ "near-crypto 2.15.3",
+ "near-fmt 2.15.3",
+ "near-parameters 2.15.3",
+ "near-primitives-core 2.15.3",
+ "near-schema-checker-lib 2.15.3",
+ "near-stdx 2.15.3",
+ "near-time 2.15.3",
  "num-rational 0.3.2",
  "ordered-float",
  "primitive-types 0.10.1",
@@ -5061,8 +5061,8 @@ dependencies = [
 
 [[package]]
 name = "near-primitives-core"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "arbitrary",
  "base64 0.21.7",
@@ -5072,7 +5072,7 @@ dependencies = [
  "enum-map",
  "near-account-id",
  "near-gas",
- "near-schema-checker-lib 2.15.2",
+ "near-schema-checker-lib 2.15.3",
  "near-token",
  "num-rational 0.3.2",
  "serde",
@@ -5083,8 +5083,8 @@ dependencies = [
 
 [[package]]
 name = "near-runtime"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "ahash 0.8.17",
  "borsh",
@@ -5092,11 +5092,11 @@ dependencies = [
  "dashmap",
  "itertools 0.14.0",
  "near-async",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-o11y",
- "near-parameters 2.15.2",
- "near-primitives 2.15.2",
- "near-primitives-core 2.15.2",
+ "near-parameters 2.15.3",
+ "near-primitives 2.15.3",
+ "near-primitives-core 2.15.3",
  "near-store",
  "near-vm-runner",
  "parking_lot 0.12.5",
@@ -5116,8 +5116,8 @@ checksum = "6cab07deeea6db21f26c9b390e90239370e52261458da8939b7e41a83e03e6e1"
 
 [[package]]
 name = "near-schema-checker-core"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 
 [[package]]
 name = "near-schema-checker-lib"
@@ -5131,11 +5131,11 @@ dependencies = [
 
 [[package]]
 name = "near-schema-checker-lib"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
- "near-schema-checker-core 2.15.2",
- "near-schema-checker-macro 2.15.2",
+ "near-schema-checker-core 2.15.3",
+ "near-schema-checker-macro 2.15.3",
 ]
 
 [[package]]
@@ -5146,8 +5146,8 @@ checksum = "5443816b87b37431216e7469ac57ede56518d74d0888b03ad4d53c4c54429060"
 
 [[package]]
 name = "near-schema-checker-macro"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 
 [[package]]
 name = "near-stdx"
@@ -5157,13 +5157,13 @@ checksum = "151c6744cc44e22e3f86f2a7e7da9f645e05ee0c3a8df2565cc91326f5e56518"
 
 [[package]]
 name = "near-stdx"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 
 [[package]]
 name = "near-store"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "ahash 0.8.17",
  "anyhow",
@@ -5182,16 +5182,16 @@ dependencies = [
  "near-async",
  "near-chain-configs",
  "near-chain-primitives",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-external-storage",
- "near-fmt 2.15.2",
+ "near-fmt 2.15.3",
  "near-o11y",
- "near-parameters 2.15.2",
- "near-primitives 2.15.2",
- "near-primitives-core 2.15.2",
- "near-schema-checker-lib 2.15.2",
- "near-stdx 2.15.2",
- "near-time 2.15.2",
+ "near-parameters 2.15.3",
+ "near-primitives 2.15.3",
+ "near-primitives-core 2.15.3",
+ "near-schema-checker-lib 2.15.3",
+ "near-stdx 2.15.3",
+ "near-time 2.15.3",
  "num_cpus",
  "parking_lot 0.12.5",
  "rand 0.8.8",
@@ -5213,8 +5213,8 @@ dependencies = [
 
 [[package]]
 name = "near-telemetry"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "futures",
  "near-async",
@@ -5238,8 +5238,8 @@ dependencies = [
 
 [[package]]
 name = "near-time"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "parking_lot 0.12.5",
  "serde",
@@ -5259,8 +5259,8 @@ dependencies = [
 
 [[package]]
 name = "near-vm-runner"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "blst",
@@ -5273,12 +5273,12 @@ dependencies = [
  "landlock",
  "libc",
  "lru 0.18.5",
- "near-crypto 2.15.2",
+ "near-crypto 2.15.3",
  "near-o11y",
- "near-parameters 2.15.2",
- "near-primitives-core 2.15.2",
- "near-schema-checker-lib 2.15.2",
- "near-stdx 2.15.2",
+ "near-parameters 2.15.3",
+ "near-primitives-core 2.15.3",
+ "near-schema-checker-lib 2.15.3",
+ "near-stdx 2.15.3",
  "num-rational 0.3.2",
  "object",
  "p256",
@@ -5304,8 +5304,8 @@ dependencies = [
 
 [[package]]
 name = "nearcore"
-version = "2.15.2"
-source = "git+https://github.com/near/nearcore?tag=2.15.2#9f1d56366df7f77f2c3508336a602348ffda236a"
+version = "2.15.3"
+source = "git+https://github.com/near/nearcore?tag=2.15.3#05eea002db4001577d5784b1eda10c1a113ad72b"
 dependencies = [
  "anyhow",
  "borsh",
@@ -5323,8 +5323,8 @@ dependencies = [
  "near-chunks",
  "near-client",
  "near-client-primitives",
- "near-config-utils 2.15.2",
- "near-crypto 2.15.2",
+ "near-config-utils 2.15.3",
+ "near-crypto 2.15.3",
  "near-dyn-configs",
  "near-epoch-manager",
  "near-external-storage",
@@ -5333,9 +5333,9 @@ dependencies = [
  "near-mainnet-res",
  "near-network",
  "near-o11y",
- "near-parameters 2.15.2",
+ "near-parameters 2.15.3",
  "near-pool",
- "near-primitives 2.15.2",
+ "near-primitives 2.15.3",
  "near-runtime",
  "near-store",
  "near-telemetry",
